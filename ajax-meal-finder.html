@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitnessJourney | Healthy Meal Finder</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jQuery Library -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+
+    // Wait until the webpage is fully loaded
+    $(document).ready(function(){
+
+        // Run when the button is clicked
+        $("#mealButton").click(function(){
+
+            // Get the selected protein
+            var protein = $("#protein").val();
+
+            // AJAX request
+            $.ajax({
+
+                url: "https://www.themealdb.com/api/json/v1/1/filter.php?i=" + protein,
+
+                method: "GET",
+
+                success: function(response){
+
+                    // Check if meals were returned
+                    if(response.meals){
+
+                        // Select a random meal
+                        var randomMeal = response.meals[Math.floor(Math.random() * response.meals.length)];
+
+                        // Request full meal details
+                        $.ajax({
+
+                            url: "https://www.themealdb.com/api/json/v1/1/lookup.php?i=" + randomMeal.idMeal,
+
+                            method: "GET",
+
+                            success: function(details){
+
+                                var meal = details.meals[0];
+
+                                $("#meal").hide().html(
+
+                                    "<h2>" + meal.strMeal + "</h2>" +
+
+                                    "<img src='" + meal.strMealThumb + "' alt='Meal Image'>" +
+
+                                    "<p><strong>Protein Choice:</strong> " + protein + "</p>" +
+
+                                    "<p><strong>Category:</strong> " + meal.strCategory + "</p>" +
+
+                                    "<p><strong>Cuisine:</strong> " + meal.strArea + "</p>" +
+
+                                    "<hr>" +
+
+                                    "<h3>Cooking Instructions</h3>" +
+
+                                    "<p>" + meal.strInstructions + "</p>"
+
+                                ).fadeIn(1000);
+
+                            }
+
+                        });
+
+                    }
+
+                    else{
+
+                        $("#meal").html(
+
+                            "<p>No meals were found for your selection.</p>"
+
+                        );
+
+                    }
+
+                },
+
+                error:function(){
+
+                    $("#meal").html(
+
+                        "<p>Unable to retrieve meal information. Please try again later.</p>"
+
+                    );
+
+                }
+
+            });
+
+        });
+
+    });
+
+    </script>
+
+</head>
+
+<body>
+
+<header>
+
+  
+   
+    <img src="images/fitnessjourney-logo.png"
+         width="150"
+         alt="FitnessJourney Logo">
+
+
+    <h1>FitnessJourney</h1>
+
+    <p>Your Journey Starts Today</p>
+
+</header>
+
+<!-- Navigation -->
+
+<nav>
+
+    <a href="index.html" class="button">🏠 Home</a>
+
+    <a href="jquery-goal-calculator.html" class="button">
+        🎯 Goal Calculator
+    </a>
+
+    <a href="ajax-meal-finder.html" class="button">
+        🥗 Meal Finder
+    </a>
+
+</nav>
+
+<div class="container">
+
+<h2>Healthy Meal Finder</h2>
+
+<p>
+
+Welcome to the FitnessJourney Healthy Meal Finder.
+
+Choose a protein source below and click the button to receive a healthy meal recommendation.
+
+The meal is retrieved from an online database using AJAX, allowing the webpage to update without refreshing.
+
+</p>
+
+<label for="protein">
+
+<strong>Select Your Protein</strong>
+
+</label>
+
+<select id="protein">
+
+<option value="Chicken">🍗 Chicken</option>
+
+<option value="Beef">🥩 Beef</option>
+
+<option value="Seafood">🐟 Seafood</option>
+
+<option value="Salmon">🐠 Salmon</option>
+
+<option value="Egg">🥚 Egg</option>
+
+<option value="Vegetarian">🌱 Vegetarian</option>
+
+</select>
+
+<button id="mealButton">
+
+Find My Meal
+
+</button>
+
+<div id="meal">
+
+<p>
+
+Your healthy meal recommendation will appear here.
+
+</p>
+
+</div>
+
+<hr>
+
+<a href="index.html" class="button">
+
+🏠 Back to Home
+
+</a>
+
+</div>
+
+<footer>
+
+<p>
+
+<strong>FitnessJourney</strong>
+
+</p>
+
+<p>
+
+Helping people achieve healthier lifestyles through fitness and nutrition.
+
+</p>
+
+<p>
+
+Created by Marla Williams
+
+</p>
+
+<p>
+
+Themed Forum 2 • AJAX Demonstration
+
+</p>
+
+<p>
+
+© 2026 FitnessJourney
+
+</p>
+
+</footer>
+
+<!--
+
+======================================================
+
+AJAX Demonstration
+
+Concepts demonstrated:
+
+1. jQuery AJAX
+
+2. GET requests
+
+3. Reading user input
+
+4. Dynamic webpage updates
+
+5. Using data from an online API
+
+6. DOM Manipulation using html()
+
+7. Fade animation
+
+8. Error handling
+
+The webpage retrieves meal information
+without refreshing the browser.
+
+======================================================
+
+-->
+
+</body>
+
+</html>
